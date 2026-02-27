@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <div class="max-w-3xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6">
+      Welcome, {{ request.user.username }}
+    </h1>
+
+    <div class="bg-white shadow rounded p-4 mb-6">
+      <h2 class="text-xl font-semibold mb-2">Your Feedback</h2>
+
+      {% if feedbacks %}
+        <ul class="space-y-2">
+          {% for feedback in feedbacks %}
+            <li class="border p-3 rounded">
+              {{ feedback.message }}
+              <div class="text-sm text-gray-500 mt-1">
+                {{ feedback.created_at }}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-gray-500">No feedback submitted yet.</p>
+      {% endif %}
+    </div>
+
+    <a
+      href="{% url 'feedback' %}"
+      class="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+    >
+      Send Feedback
+    </a>
+  </div>
+
+</body>
+</html>
