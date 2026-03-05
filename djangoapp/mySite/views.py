@@ -66,7 +66,7 @@ def feedback_view(request):
 def view_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, id=feedback_id)
 
-    # 🔒 IDOR PREVENTION
+    # IDOR PREVENTION
     if feedback.user != request.user:
         return HttpResponseForbidden("Access Denied")
 
